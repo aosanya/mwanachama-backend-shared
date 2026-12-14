@@ -13,7 +13,7 @@ func TestCheckTextRefusesControlBytesAndKeepsLayout(t *testing.T) {
 			t.Errorf("%s: CheckText(%q) = %v, want ErrNotPlainText", label, text, err)
 		}
 	}
-	accepted := map[string]string{"empty": "", "hungarian": "Árvíztűrő tükörfúrógép", "newline": "Kertváros\nMalom utca 4.", "windows": "Kertváros\r\nMalom utca 4.", "tab": "Malom utca\t4.", "line sep": "a b", "zero width": "a‍b"}
+	accepted := map[string]string{"empty": "", "accented": "Árvíztűrő tükörfúrógép", "newline": "Kertváros\nMalom utca 4.", "windows": "Kertváros\r\nMalom utca 4.", "tab": "Malom utca\t4.", "line sep": "a b", "zero width": "a‍b"}
 	for label, text := range accepted {
 		if err := CheckText("note", text); err != nil {
 			t.Errorf("%s: CheckText(%q) = %v, want nil", label, text, err)

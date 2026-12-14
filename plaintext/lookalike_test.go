@@ -10,7 +10,7 @@ func TestFoldLookalikeMeetsLettersThatLookAlike(t *testing.T) {
 		}
 	}
 }
-func TestFoldLookalikeKeepsHungarianLettersApart(t *testing.T) {
+func TestFoldLookalikeKeepsAccentedLettersApart(t *testing.T) {
 	apart := [][2]string{{"Pap Irén", "Pap Iren"}, {"Kovács", "Kovacs"}, {"Őze", "Oze"}, {"Török", "Torok"}, {"Nyúl", "Nyul"}}
 	for _, pair := range apart {
 		if FoldLookalike(pair[0]) == FoldLookalike(pair[1]) {

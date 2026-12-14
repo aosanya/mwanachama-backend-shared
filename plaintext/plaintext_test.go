@@ -14,7 +14,7 @@ func TestCheckLineRefusesWhatADisplayNameRefuses(t *testing.T) {
 		})
 	}
 }
-func TestCheckLineAdmitsPlainHungarianText(t *testing.T) {
+func TestCheckLineAdmitsPlainAccentedText(t *testing.T) {
 	for _, raw := range []string{"Kertváros körzet", "Őze Ödön", "Anna-Mária O'Neil", "Árvíztűrő tükörfúrógép"} {
 		if err := CheckLine("name", raw); err != nil {
 			t.Fatalf("%q was refused: %v", raw, err)
